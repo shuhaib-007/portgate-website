@@ -162,8 +162,8 @@ nav .logo img{height:44px;width:auto}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
 .split .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);transition:opacity .8s var(--ease),transform .9s var(--ease)}
 .split.in .w{opacity:1;transform:none}
-.mask-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
-.mask-img.in{clip-path:inset(0 0 0 0)}
+.mask-img img{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.mask-img.in img{clip-path:inset(0 0 0 0)}
 
 /* ---------- about (white) ---------- */
 .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -393,7 +393,14 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
   .j-ui{padding-top:96px}.j-meter{display:none}
   .chip3d{display:none}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .w{opacity:1;transform:none}.mask-img{clip-path:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .w{opacity:1;transform:none}.mask-img img{clip-path:none}}
+/* ---------- flight animation ---------- */
+.about{overflow:hidden}
+.about .wrap{position:relative;z-index:1}
+.sky-trail{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+.plane{position:absolute;left:0;top:0;width:68px;height:68px;z-index:3;pointer-events:none;will-change:transform;filter:drop-shadow(0 12px 14px rgba(0,3,63,.3))}
+.plane svg{width:100%;height:100%;display:block}
+.collage .ph,.collage .seal{transition:opacity 1s var(--ease),transform .9s var(--ease)}
 /* ---------- phone performance ---------- */
 @media (max-width:760px),(hover:none){
   header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,3,46,.96)}
@@ -482,6 +489,8 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
 
 <!-- ABOUT (white) -->
 <section class="about light pad" id="about">
+  <canvas id="skyTrail" class="sky-trail" aria-hidden="true"></canvas>
+  <div class="plane" id="plane" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M60 32c0-2.4-3.2-4.2-6.4-4.2H41L28.5 9h-6.2l6.3 18.8H16.2L11 21.5H6l3.2 10.5L6 42.5h5l5.2-6.3h12.4L22.3 55h6.2L41 36.2h12.6C56.8 36.2 60 34.4 60 32z" fill="#00033F"/><path d="M28.5 9h-6.2l6.3 18.8H35zM28.5 55h-6.2l6.3-18.8H35z" fill="#00CDFF"/><circle cx="52" cy="32" r="2" fill="#00CDFF"/></svg></div>
   <div class="wrap">
     <div class="collage">
       <div class="ph p1 mask-img rv"><img loading="lazy" decoding="async" class="parallax" data-speed="0.1" src="https://portgateinternational.com/wp-content/uploads/2026/10/Global-Logistics-Network-in-Motion-1.png" alt="Global logistics network in motion"></div>
@@ -872,6 +881,49 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
     c.addEventListener('mouseleave', () => c.style.transform = '');
   });
   $$('.spot').forEach(c => c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+})();
+</script>
+<script>
+(function(){
+  const sec = document.getElementById('about'), cv = document.getElementById('skyTrail'), plane = document.getElementById('plane');
+  if (!sec || !cv || !plane) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { plane.style.display = 'none'; return; }
+  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1 : 2);
+  let W = 0, H = 0;
+  const size = () => { W = sec.offsetWidth; H = sec.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  let tx = W * .3, ty = 220, x = tx, y = ty, ang = 0, hover = false, t = 0, vis = false, running = false, mx = 0, my = 0;
+  const trail = [];
+  const p1 = sec.querySelector('.p1'), p2 = sec.querySelector('.p2'), seal = sec.querySelector('.seal');
+  sec.addEventListener('mousemove', e => {
+    const r = sec.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; hover = true;
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    if (p1 && p1.classList.contains('in')) p1.style.transform = `translate(${mx * -18}px, ${my * -18}px)`;
+    if (p2 && p2.classList.contains('in')) p2.style.transform = `translate(${mx * 26}px, ${my * 26}px)`;
+    if (seal && seal.classList.contains('in')) seal.style.transform = `translate(calc(-50% + ${mx * 40}px), calc(-50% + ${my * 40}px)) rotate(${mx * 40}deg)`;
+  });
+  sec.addEventListener('mouseleave', () => { hover = false; });
+  const loop = () => {
+    if (!vis) { running = false; return; }
+    t += .005;
+    if (!hover) { tx = W * .5 + Math.sin(t) * W * .42; ty = H * .45 + Math.sin(t * 2) * H * .32; }
+    const dx = tx - x, dy = ty - y, k = hover ? .07 : .05;
+    x += dx * k; y += dy * k;
+    if (Math.hypot(dx, dy) > 3) { let diff = Math.atan2(dy, dx) - ang; diff = Math.atan2(Math.sin(diff), Math.cos(diff)); ang += diff * .12; }
+    plane.style.transform = `translate(${x - 34}px, ${y - 34}px) rotate(${ang}rad)`;
+    const tailX = x - Math.cos(ang) * 26, tailY = y - Math.sin(ang) * 26;
+    trail.push({x: tailX, y: tailY});
+    if (trail.length > 140) trail.shift();
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < trail.length; i += 3) {
+      const p = trail[i], a = i / trail.length;
+      ctx.fillStyle = `rgba(0,205,255,${a * .8})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1 + a * 2.6, 0, 7); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !running) { running = true; requestAnimationFrame(loop); } }).observe(sec);
 })();
 </script>
 </body>
