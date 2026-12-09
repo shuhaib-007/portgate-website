@@ -6,6 +6,8 @@
 <title>Port Gate International | Business on the Move</title>
 <meta name="description" content="Port Gate International — door-to-door road transportation across the UAE, Saudi Arabia, the GCC and international markets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://portgateinternational.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -337,7 +339,7 @@ nav .logo img{height:44px;width:auto}
 
 /* ---------- CTA ---------- */
 .cta{overflow:hidden;padding:170px 0;text-align:center;background:var(--cyan);color:var(--navy)}
-.cta-bg{position:absolute;inset:-10%;background:url("https://images.unsplash.com/photo-1788370538342-b28c755cf61b?w=1920&q=80&auto=format&fit=crop") center/cover;opacity:.3;mix-blend-mode:multiply;will-change:transform}
+.cta-bg{position:absolute;inset:-10%;background:url("https://images.unsplash.com/photo-1788370538342-b28c755cf61b?w=1400&q=70&auto=format&fit=crop") center/cover;opacity:.3;mix-blend-mode:multiply;will-change:transform}
 .cta .wrap{position:relative;z-index:2}
 .cta .eyebrow{color:var(--navy)}
 .cta h2{font-size:clamp(56px,10vw,150px);line-height:.9;margin:22px 0 0}
@@ -392,6 +394,18 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
   .chip3d{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .w{opacity:1;transform:none}.mask-img{clip-path:none}}
+/* ---------- phone performance ---------- */
+@media (max-width:760px),(hover:none){
+  header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,3,46,.96)}
+  .chip3d,.card .num,.badge,.tile{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .grid-lines,.stage .floor,.glowtext,.float3d{animation:none}
+  .hero-bg{mix-blend-mode:normal;opacity:.16}
+  .cta-bg{mix-blend-mode:normal;opacity:.12}
+  .tile::after,.card .img::after,.ind::before{display:none}
+  .ring-fg,.hub-glow{filter:none}
+  .journey{height:380vh}
+  .rv{transition-duration:.7s}
+}
 </style>
 </head>
 <body>
@@ -470,8 +484,8 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
 <section class="about light pad" id="about">
   <div class="wrap">
     <div class="collage">
-      <div class="ph p1 mask-img rv"><img class="parallax" data-speed="0.1" src="https://portgateinternational.com/wp-content/uploads/2026/10/Global-Logistics-Network-in-Motion-1.png" alt="Global logistics network in motion"></div>
-      <div class="ph p2 mask-img rv d3"><img class="parallax" data-speed="-0.08" src="https://portgateinternational.com/wp-content/uploads/2026/10/Hand-Holding-3D-Saudi-Arabia-Logistics-Map-1.png" alt="Saudi Arabia logistics map"></div>
+      <div class="ph p1 mask-img rv"><img loading="lazy" decoding="async" class="parallax" data-speed="0.1" src="https://portgateinternational.com/wp-content/uploads/2026/10/Global-Logistics-Network-in-Motion-1.png" alt="Global logistics network in motion"></div>
+      <div class="ph p2 mask-img rv d3"><img loading="lazy" decoding="async" class="parallax" data-speed="-0.08" src="https://portgateinternational.com/wp-content/uploads/2026/10/Hand-Holding-3D-Saudi-Arabia-Logistics-Map-1.png" alt="Saudi Arabia logistics map"></div>
       <div class="seal rv rv-s d4">
         <svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="64" fill="#00CDFF"/><defs><path id="cp" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text font-family="Manrope" font-weight="800" font-size="11" letter-spacing="3.2" fill="#00033F"><textPath href="#cp">PORT GATE • GCC • INTERNATIONAL • </textPath></text></svg>
         <b>⇄</b>
@@ -542,17 +556,17 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
       <p class="lead rv d2">Reliable transportation. Regional expertise. Global connections. Hover a service to explore.</p>
     </div>
     <div class="services">
-      <a href="#contact" class="card tilt rv d1"><div class="img"><img src="https://portgateinternational.com/wp-content/uploads/2026/10/pexels-photo-5025635-5025635-1-scaled.jpg" alt="Door-to-door transportation"><span class="num">01</span></div>
+      <a href="#contact" class="card tilt rv d1"><div class="img"><img loading="lazy" decoding="async" src="https://portgateinternational.com/wp-content/uploads/2026/10/pexels-photo-5025635-5025635-1-scaled.jpg" alt="Door-to-door transportation"><span class="num">01</span></div>
         <div class="body"><h3>Door-to-Door Transportation</h3><p>We coordinate cargo collection from your specified location and transportation to the final delivery address.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
-      <a href="#contact" class="card tilt rv d2"><div class="img"><img src="https://images.unsplash.com/photo-1785761607935-9640ac2ed483?w=1200&q=80&auto=format&fit=crop" alt="Trucks on a desert highway in the GCC"><span class="num">02</span></div>
+      <a href="#contact" class="card tilt rv d2"><div class="img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1785761607935-9640ac2ed483?w=800&q=75&auto=format&fit=crop" alt="Trucks on a desert highway in the GCC"><span class="num">02</span></div>
         <div class="body"><h3>GCC Road Transportation</h3><p>GCC freight and logistics services moving cargo between important regional destinations.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
-      <a href="#contact" class="card tilt rv d3"><div class="img"><img src="https://portgateinternational.com/wp-content/uploads/2026/10/Hand-Holding-3D-Saudi-Arabia-Logistics-Map-1.png" alt="Saudi Arabia transportation"><span class="num">03</span></div>
+      <a href="#contact" class="card tilt rv d3"><div class="img"><img loading="lazy" decoding="async" src="https://portgateinternational.com/wp-content/uploads/2026/10/Hand-Holding-3D-Saudi-Arabia-Logistics-Map-1.png" alt="Saudi Arabia transportation"><span class="num">03</span></div>
         <div class="body"><h3>Saudi Arabia Transportation</h3><p>Road transport in Saudi Arabia, supported by our main branch in Dammam.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
-      <a href="#contact" class="card tilt rv d1"><div class="img"><img src="https://portgateinternational.com/wp-content/uploads/2026/10/Blue-Horizons_-Air-Cargo-and-Cityscape-1.png" alt="International transportation"><span class="num">04</span></div>
+      <a href="#contact" class="card tilt rv d1"><div class="img"><img loading="lazy" decoding="async" src="https://portgateinternational.com/wp-content/uploads/2026/10/Blue-Horizons_-Air-Cargo-and-Cityscape-1.png" alt="International transportation"><span class="num">04</span></div>
         <div class="body"><h3>International Transportation</h3><p>Connecting customers with markets beyond the Gulf.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
-      <a href="#contact" class="card tilt rv d2"><div class="img"><img src="https://portgateinternational.com/wp-content/uploads/2026/10/Port-Gate-Logistics-World-in-a-Box-1.png" alt="Commercial cargo transportation"><span class="num">05</span></div>
+      <a href="#contact" class="card tilt rv d2"><div class="img"><img loading="lazy" decoding="async" src="https://portgateinternational.com/wp-content/uploads/2026/10/Port-Gate-Logistics-World-in-a-Box-1.png" alt="Commercial cargo transportation"><span class="num">05</span></div>
         <div class="body"><h3>Commercial Cargo Transportation</h3><p>Commercial goods and regular cargo transportation for businesses.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
-      <a href="#contact" class="card tilt rv d3"><div class="img"><img src="https://images.unsplash.com/photo-1645736315000-6f788915923b?w=1200&q=80&auto=format&fit=crop" alt="Forklift moving pallets in a logistics warehouse"><span class="num">06</span></div>
+      <a href="#contact" class="card tilt rv d3"><div class="img"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1645736315000-6f788915923b?w=800&q=75&auto=format&fit=crop" alt="Forklift moving pallets in a logistics warehouse"><span class="num">06</span></div>
         <div class="body"><h3>Customized Logistics Solutions</h3><p>Flexible solutions to accommodate different cargo requirements, destinations and delivery expectations.</p><span class="more"><i><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get a quote</span></div></a>
     </div>
   </div>
@@ -645,7 +659,7 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
       <span class="eyebrow rv">Why choose us</span>
       <h2 class="h2 split" data-split>Why Choose Port Gate International?</h2>
       <p class="lead rv d1" style="margin-top:22px">Connecting Countries. Delivering Trust.</p>
-      <div class="img-tall mask-img rv d2"><img class="parallax" data-speed="0.1" src="https://portgateinternational.com/wp-content/uploads/2026/10/Blue-Horizons_-Air-Cargo-and-Cityscape-1.png" alt="Air cargo and cityscape"></div>
+      <div class="img-tall mask-img rv d2"><img loading="lazy" decoding="async" class="parallax" data-speed="0.1" src="https://portgateinternational.com/wp-content/uploads/2026/10/Blue-Horizons_-Air-Cargo-and-Cityscape-1.png" alt="Air cargo and cityscape"></div>
     </div>
     <div class="why-list">
       <div class="why-item rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21V12h6v9"/></svg></div><h3>Door-to-Door Convenience</h3><p>From cargo pickup to final delivery, we help simplify your transportation experience.</p></div>
@@ -691,7 +705,7 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
   <div class="wrap">
     <div class="ft">
       <div class="col">
-        <img src="https://portgateinternational.com/wp-content/uploads/2026/10/Portgate-logo-05.png" alt="Port Gate International" style="width:220px;height:auto">
+        <img src="https://portgateinternational.com/wp-content/uploads/2026/10/Portgate-logo-05.png" loading="lazy" alt="Port Gate International" style="width:220px;height:auto">
         <p style="margin-top:18px;max-width:320px">Reliable Transportation. Regional Expertise. Global Connections.</p>
         <div class="socials">
           <a href="https://www.instagram.com/port_gate_international" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -719,6 +733,8 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
   const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const mobile = !fine || innerWidth < 760;
+  const DPR = Math.min(devicePixelRatio || 1, mobile ? 1 : 2);
   const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
   const ease = t => 1 - Math.pow(1 - t, 3);
   $('#yr').textContent = new Date().getFullYear();
@@ -731,9 +747,9 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
     if (finished) return; finished = true; clearInterval(ldTimer);
     ldbar.style.width = '100%'; ldpct.textContent = 'READY TO MOVE 100%';
     setTimeout(() => { $('#loader').classList.add('done'); document.body.classList.add('loaded'); setTimeout(() => $('#ctr').classList.add('open'), 900); }, 350);
-    setTimeout(() => $('#loader').remove(), 1800);
+    setTimeout(() => { const l = $('#loader'); if (l) l.remove(); }, 1800);
   };
-  addEventListener('load', finish); setTimeout(finish, 3500);
+  const early = () => setTimeout(finish, 450); if (document.readyState !== 'loading') early(); else document.addEventListener('DOMContentLoaded', early); setTimeout(finish, 1500);
 
   /* ---- split words ---- */
   $$('[data-split]').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w,i) => `<span class="w" style="transition-delay:${i*.06}s">${w}</span>`).join(' '); });
@@ -752,18 +768,20 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
 
   /* ---- hero particles ---- */
   const cv = $('#particles'), cx = cv.getContext('2d'); let pts = [], W, H, mouse = {x:-999, y:-999};
-  const size = () => { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio; pts = Array.from({length: Math.min(70, Math.floor(W/22))}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4})); };
+  const size = () => { W = cv.width = cv.offsetWidth * DPR; H = cv.height = cv.offsetHeight * DPR; pts = Array.from({length: Math.min(mobile ? 22 : 70, Math.floor(W/22))}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4})); };
   size(); addEventListener('resize', size);
-  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * devicePixelRatio; mouse.y = (e.clientY - r.top) * devicePixelRatio; });
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse.x = (e.clientX - r.left) * DPR; mouse.y = (e.clientY - r.top) * DPR; });
   cv.parentElement.addEventListener('mouseleave', () => mouse.x = mouse.y = -999);
   const draw = () => {
-    cx.clearRect(0,0,W,H); const L = 140 * devicePixelRatio;
+    cx.clearRect(0,0,W,H); const L = 140 * DPR;
     pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>W) p.vx*=-1; if (p.y<0||p.y>H) p.vy*=-1;
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy); if (d < 160*devicePixelRatio) { p.x += dx/d*1.6; p.y += dy/d*1.6; } });
-    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) { const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y); if (d<L) { cx.strokeStyle = `rgba(0,205,255,${(1-d/L)*.35})`; cx.lineWidth = devicePixelRatio; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); } }
-    pts.forEach(p => { cx.fillStyle = 'rgba(0,205,255,.8)'; cx.beginPath(); cx.arc(p.x,p.y,1.8*devicePixelRatio,0,7); cx.fill(); });
-    if (!reduce) requestAnimationFrame(draw);
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy); if (d < 160*DPR) { p.x += dx/d*1.6; p.y += dy/d*1.6; } });
+    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++) { const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y); if (d<L) { cx.strokeStyle = `rgba(0,205,255,${(1-d/L)*.35})`; cx.lineWidth = DPR; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke(); } }
+    pts.forEach(p => { cx.fillStyle = 'rgba(0,205,255,.8)'; cx.beginPath(); cx.arc(p.x,p.y,1.8*DPR,0,7); cx.fill(); });
+    if (reduce) return; if (heroVisible) requestAnimationFrame(draw); else drawPaused = true;
   };
+  let heroVisible = true, drawPaused = false;
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; if (heroVisible && drawPaused) { drawPaused = false; requestAnimationFrame(draw); } }).observe($('.hero'));
   draw();
 
   /* ---- 3D container follows mouse ---- */
@@ -777,6 +795,7 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
   let lastP = 0, moveTimer;
   const journeyUpdate = () => {
     const r = journey.getBoundingClientRect(), total = journey.offsetHeight - innerHeight;
+    if (r.bottom < -50 || r.top > innerHeight + 50) return;
     const p = clamp(-r.top / total);
     const sc = innerWidth < 760 ? .55 : innerWidth < 1100 ? .75 : 1;
     const tw = 560 * sc;
@@ -815,12 +834,12 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
     tripFill.style.width = (p * 100) + '%';
     tripTruck.style.left = `calc(${p * 100}% + ${(0.5 - p) * 58}px)`;
     journeyUpdate();
-    if (reduce) return;
+    if (reduce || mobile) return;
     heroBg.style.transform = `translateY(${y * .3}px) scale(1.1)`;
     scrollSpin = Math.min(y, innerHeight) * .12; applyCtr();
     par.forEach(el => { const r = el.parentElement.getBoundingClientRect(); el.style.transform = `translateY(${-(r.top + r.height/2 - innerHeight/2) * +el.dataset.speed}px)`; });
   };
-  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+  let ticking = false; addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, {passive:true}); addEventListener('resize', onScroll); onScroll();
 
   /* ---- mobile menu ---- */
   $('#burger').addEventListener('click', () => $('#links').classList.toggle('open'));
