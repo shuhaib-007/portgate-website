@@ -421,6 +421,29 @@ footer{background:var(--navy-2);color:#fff;padding:90px 0 80px;border-top:1px so
 .bf-trail{position:absolute;inset:0;width:100%;height:100%}
 body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!important}
 .journey .pin{z-index:3}
+/* ---------- air scene (OpenArt clouds + plane) ---------- */
+.airscene{height:460vh;background:#0B1F4A}
+.as-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#BFD8F2}
+.as-bg{position:absolute;inset:-12%;background:url("assets/clouds.webp") center/cover;will-change:transform}
+.as-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(191,216,242,.9) 0%,rgba(191,216,242,0) 18%,rgba(0,3,63,0) 60%,rgba(0,3,63,.55) 100%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,3,63,.35) 100%)}
+.as-fog{position:absolute;left:-20%;top:0;width:140%;height:70%;pointer-events:none;will-change:transform;background:radial-gradient(closest-side at 30% 50%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 70% 40%,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(18px);z-index:4}
+.as-fog.b{opacity:.75;height:60%}
+.as-trail{position:absolute;inset:0;z-index:2}
+.as-shadow,.as-plane{position:absolute;left:0;top:0;width:30vw;max-width:none;height:auto;will-change:transform;transform-origin:50% 48.8%}
+.as-shadow{z-index:1;filter:brightness(0) blur(18px)}
+.as-plane{z-index:3;filter:drop-shadow(0 4px 10px rgba(0,3,63,.25))}
+.as-night{position:absolute;inset:0;background:#000A24;opacity:0;z-index:6;pointer-events:none}
+.as-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.as-hud{position:absolute;left:32px;top:96px;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;background:rgba(0,3,46,.55);backdrop-filter:blur(10px);color:#fff;font:700 12px Manrope;letter-spacing:.14em}
+.as-hud b{color:#00CDFF}.as-bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.as-bar i{display:block;height:100%;width:0;background:#00CDFF;box-shadow:0 0 10px #00CDFF}
+.as-step{position:absolute;max-width:470px;padding:30px 32px;border-radius:26px;background:rgba(0,3,46,.62);backdrop-filter:blur(14px);border:1px solid rgba(143,194,253,.25);color:#fff;opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:auto}
+.as-step.on{opacity:1;transform:none}
+.as-step .eyebrow{color:#00CDFF}
+.as-step h2{font-size:clamp(32px,3.6vw,54px);line-height:1.02;margin:14px 0 12px}
+.as-step p{margin:0;color:#C7D2EA;font-size:17px;line-height:1.6}
+.as-step .btn{margin-top:22px}
+.as-step.s1{left:6%;bottom:12%}.as-step.s2{right:6%;bottom:12%}.as-step.s3{right:6%;top:26%}
+@media (max-width:760px){.airscene{height:380vh}.as-step{left:16px!important;right:16px!important;bottom:20px!important;top:auto!important;max-width:none;padding:22px}.as-hud{left:16px;top:84px}.as-fog{filter:blur(10px)}}
 /* ---------- phone performance ---------- */
 @media (max-width:760px),(hover:none){
   header.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,3,46,.96)}
@@ -430,7 +453,7 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
   .cta-bg{mix-blend-mode:normal;opacity:.12}
   .tile::after,.card .img::after,.ind::before{display:none}
   .ring-fg,.hub-glow{filter:none}
-  .bf-shadow{display:none}
+  .as-step,.as-hud{backdrop-filter:none;background:rgba(0,3,46,.85)}
   .journey{height:380vh}
   .rv{transition-duration:.7s}
 }
@@ -664,6 +687,26 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
   </div>
 </section>
 
+<!-- AIR SCENE: cinematic scroll flight -->
+<section class="airscene" id="airscene">
+  <div class="as-pin">
+    <div class="as-bg"></div>
+    <div class="as-tint"></div>
+    <img class="as-shadow" src="assets/plane.webp" alt="" aria-hidden="true">
+    <canvas class="as-trail" aria-hidden="true"></canvas>
+    <img class="as-plane" src="assets/plane.webp" alt="Port Gate cargo plane flying above the clouds">
+    <div class="as-fog a" aria-hidden="true"></div>
+    <div class="as-fog b" aria-hidden="true"></div>
+    <div class="as-ui">
+      <div class="as-hud"><span>FLIGHT <b>PG-01</b> · DXB → WORLD</span><span class="as-bar"><i></i></span><span class="as-pct">0%</span></div>
+      <div class="as-step s1"><span class="eyebrow">Beyond the road</span><h2>Connecting Countries. Delivering Trust.</h2><p>From Saudi Arabia to the UAE and across the GCC, we help businesses move cargo between important regional destinations.</p></div>
+      <div class="as-step s2"><span class="eyebrow">Your logistics partner</span><h2>Reliable. Regional. Global.</h2><p>Reliable transportation, regional expertise and global connections — one partner for multiple destinations.</p></div>
+      <div class="as-step s3"><span class="eyebrow">International transportation</span><h2>Markets beyond the Gulf.</h2><p>We support transportation requirements connecting customers with markets beyond the Gulf.</p><a class="btn btn-primary" href="#contact">Get your Quote <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <div class="as-night"></div>
+  </div>
+</section>
+
 <!-- INDUSTRIES (dark) -->
 <section class="industries dark">
   <div class="wrap">
@@ -750,7 +793,6 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
   </div>
 </footer>
 
-<div class="bigfly" id="bigfly" aria-hidden="true"><canvas class="bf-trail"></canvas><img class="bf-shadow" src="assets/plane.webp" alt=""><img class="bf-plane" src="assets/plane.webp" alt=""></div>
 <div class="trip" id="trip" aria-hidden="true">
   <span class="lbl s">DUBAI</span><span class="lbl e">DAMMAM</span>
   <div class="fill" id="tripFill"></div>
@@ -946,101 +988,80 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !running) { running = true; requestAnimationFrame(loop); } }).observe(sec);
 })();
 </script>
+
 <script>
 (function(){
-  const root = document.getElementById('bigfly');
-  if (!root) return;
-  const plane = root.querySelector('.bf-plane'), shadow = root.querySelector('.bf-shadow'), cv = root.querySelector('.bf-trail');
+  const sec = document.getElementById('airscene'); if (!sec) return;
+  const bg = sec.querySelector('.as-bg'), fogA = sec.querySelector('.as-fog.a'), fogB = sec.querySelector('.as-fog.b'), night = sec.querySelector('.as-night');
+  const plane = sec.querySelector('.as-plane'), shadow = sec.querySelector('.as-shadow'), cv = sec.querySelector('.as-trail'), ctx = cv.getContext('2d');
+  const steps = [...sec.querySelectorAll('.as-step')], bar = sec.querySelector('.as-bar i'), pct = sec.querySelector('.as-pct');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = () => innerWidth < 760;
-  const ctx = cv ? cv.getContext('2d') : null;
+  // flight path in % of the screen (x,y), Catmull-Rom through these points
+  const P = [[102, 110], [76, 68], [54, 46], [34, 30], [-30, -20]];
+  const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
+  const at = (u) => { u = Math.max(0, Math.min(.9999, u)); const n = P.length - 1, f = u * n, i = Math.floor(f), t = f - i; const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n, i + 2)]; return [cr(p0[0], p1[0], p2[0], p3[0], t), cr(p0[1], p1[1], p2[1], p3[1], t)]; };
   let W = innerWidth, H = innerHeight;
-  const size = () => { W = innerWidth; H = innerHeight; if (cv) { cv.width = W; cv.height = H; } };
-  size(); addEventListener('resize', () => { size(); pick(true); });
-  const SEL = 'h1,h2,h3,h4,p,li,.btn,.badge,.eyebrow,.card,.tile,.stat,.quote,.ind,.why-item,.j-meter,.j-steps,.truck,.sign,.stage,.chip3d,.rating,.marquee,.road,.collage .ph,.seal,.socials,.giant,.legal,.ft .col,header,.trip,.cta-row,.avatars,.img-tall,.checks,.chips,.sv-head p,.ring-wrap,.orbit,.t-hubs svg';
-  let els = [];
-  const collect = () => { els = [...document.querySelectorAll(SEL)].filter(e => !e.closest('#bigfly')); };
-  collect(); addEventListener('load', collect); setTimeout(collect, 2500);
-  // flight state
-  let x = W * 1.15, y = -H * .25, vx = -4, vy = 3, hd = Math.atan2(3, -4), turn = 0;
-  let tx = W * .75, ty = H * .3, tw = Math.min(W * .3, 420), w = tw, lastPick = 0, orbitA = 0;
-  const trail = [];
-  function pick(force) {
-    const rects = [];
-    const pad = 18;
-    for (const e of els) {
-      const r = e.getBoundingClientRect();
-      if (r.width < 4 || r.height < 4 || r.bottom < -40 || r.top > H + 40 || r.right < 0 || r.left > W) continue;
-      rects.push([r.left - pad, r.top - pad, r.right + pad, r.bottom + pad]);
-    }
-    rects.push([0, 0, W, 84]);
-    const cols = small() ? 5 : 11, rows = small() ? 7 : 7;
-    let best = null;
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const px = W * (.06 + .88 * i / (cols - 1)), py = H * (.14 + .78 * j / (rows - 1));
-      let c = Math.min(px, W - px, py - 70, H - py) * 1.1;
-      for (const [l, t, r, b] of rects) {
-        const dx = Math.max(l - px, 0, px - r), dy = Math.max(t - py, 0, py - b);
-        const d = Math.hypot(dx, dy); if (d < c) c = d; if (c <= 0) break;
-      }
-      const stay = Math.hypot(px - tx, py - ty) / Math.max(W, H);
-      const score = c - stay * 120;
-      if (!best || score > best.s) best = {s: score, c, px, py};
-    }
-    if (!best) return;
-    if (force || best.c > 40) { tx = best.px; ty = best.py; }
-    const maxW = small() ? W * .42 : Math.min(W * .34, 520);
-    tw = Math.max(small() ? 90 : 150, Math.min(maxW, best.c * 1.75));
-  }
-  let lastScroll = scrollY, scrollV = 0, visible = true;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) requestAnimationFrame(loop); });
-  let prev = performance.now(), started = false;
-  function loop(now) {
-    if (!visible) return;
-    const dt = Math.min(2.5, (now - prev) / 16.67); prev = now;
-    scrollV += ((scrollY - lastScroll) - scrollV) * .2; lastScroll = scrollY;
-    if (now - lastPick > (Math.abs(scrollV) > 1 ? 160 : 420)) { pick(false); lastPick = now; }
-    // gentle orbit around the target when settled
-    orbitA += .012 * dt;
-    const orR = Math.max(20, tw * .22);
-    const gx = tx + Math.cos(orbitA) * orR, gy = ty + Math.sin(orbitA * 1.3) * orR * .6;
-    const dx = gx - x, dy = gy - y, dist = Math.hypot(dx, dy) || 1;
-    const speed = Math.min(14, 1.6 + dist * .028 + Math.abs(scrollV) * .25);
-    const dvx = dx / dist * speed, dvy = dy / dist * speed;
-    vx += (dvx - vx) * .045 * dt; vy += (dvy - vy) * .045 * dt;
-    x += vx * dt; y += vy * dt;
-    const want = Math.atan2(vy, vx);
-    let d = want - hd; d = Math.atan2(Math.sin(d), Math.cos(d));
-    hd += d * .09 * dt;
-    turn += (d - turn) * .1;
-    w += (tw - w) * .035 * dt;
-    const bank = Math.max(-1, Math.min(1, turn * 3));
-    const sq = 1 - Math.abs(bank) * .18;
+  const resize = () => { W = innerWidth; H = innerHeight; cv.width = W; cv.height = H; };
+  resize(); addEventListener('resize', () => { resize(); kick(); });
+  const sizeAt = (u) => { const m = W < 760 ? 1.7 : 1; const s = u < .5 ? 20 + (44 - 20) * Math.sin(u / .5 * Math.PI / 2) : 44 - (44 - 24) * ((u - .5) / .5); return s * m / 100 * W; };
+  let cur = 0, target = 0, running = false;
+  const progress = () => { const r = sec.getBoundingClientRect(), tot = sec.offsetHeight - H; return Math.max(0, Math.min(1, -r.top / tot)); };
+  const draw = () => {
+    const p = cur;
+    // flight runs between 6% and 94% of the scene
+    const u = Math.max(0, Math.min(1, (p - .06) / .88));
+    const [px, py] = at(u), [ax, ay] = at(u + .004);
+    const x = px / 100 * W, y = py / 100 * H;
+    const hd = Math.atan2((ay - py) * H, (ax - px) * W);
+    const [bx, by] = at(u + .02), [cx2, cy2] = at(u - .02 < 0 ? 0 : u - .02);
+    const curv = ((ax - px) * (by - ay) - (ay - py) * (bx - ax)) * 60;
+    const bank = Math.max(-1, Math.min(1, curv));
+    const w = sizeAt(u);
     const deg = hd * 57.2958;
-    const t = `translate(${x - w / 2}px, ${y - w * .488}px) rotate(${deg}deg) scale(1, ${sq})`;
-    plane.style.width = w + 'px'; plane.style.transform = t;
-    if (shadow) { const alt = w * .14; shadow.style.width = w + 'px'; shadow.style.transform = `translate(${x - w / 2 + alt}px, ${y - w * .488 + alt * 1.35}px) rotate(${deg}deg) scale(.9, ${sq * .9})`; }
-    // contrail from the two outer engines area (behind the tail)
-    if (ctx && !small()) {
-      const tailX = x - Math.cos(hd) * w * .46, tailY = y - Math.sin(hd) * w * .46;
-      trail.push([tailX, tailY - scrollV * 0]);
-      for (const p of trail) p[1] -= (scrollY - (loop.sy ?? scrollY));
-      loop.sy = scrollY;
-      if (trail.length > 70) trail.shift();
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = 'round';
-      for (let i = 1; i < trail.length; i++) {
-        const a = i / trail.length;
-        ctx.strokeStyle = `rgba(0,205,255,${a * .55})`;
-        ctx.lineWidth = Math.max(1, a * w * .022);
-        ctx.beginPath(); ctx.moveTo(trail[i - 1][0], trail[i - 1][1]); ctx.lineTo(trail[i][0], trail[i][1]); ctx.stroke();
+    plane.style.width = w + 'px';
+    plane.style.transform = `translate(${x - w / 2}px, ${y - w * .488}px) rotate(${deg}deg) scale(1, ${1 - Math.abs(bank) * .2})`;
+    const alt = w * (.28 + u * .25);
+    shadow.style.width = w + 'px';
+    shadow.style.transform = `translate(${x - w / 2 + alt * .7}px, ${y - w * .488 + alt}px) rotate(${deg}deg) scale(.85)`;
+    shadow.style.opacity = (.32 - u * .18).toFixed(3);
+    // clouds: camera flies forward and climbs
+    bg.style.transform = `translate3d(0, ${(-6 + p * 14).toFixed(2)}%, 0) scale(${(1.28 - p * .12).toFixed(3)})`;
+    fogA.style.transform = `translate3d(${(-10 + p * 20).toFixed(2)}%, ${(60 - p * 190).toFixed(2)}%, 0) scale(1.4)`;
+    fogB.style.transform = `translate3d(${(10 - p * 25).toFixed(2)}%, ${(120 - p * 260).toFixed(2)}%, 0) scale(1.6)`;
+    night.style.opacity = Math.max(0, (p - .82) / .18).toFixed(3);
+    // contrails from the outer engines, traced back along the path
+    ctx.clearRect(0, 0, W, H);
+    if (u > 0) {
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        let first = true;
+        for (let k = 0; k <= 40; k++) {
+          const uu = u - k * .006; if (uu < 0) break;
+          const [qx, qy] = at(uu), [rx, ry] = at(uu + .004);
+          const h2 = Math.atan2((ry - qy) * H, (rx - qx) * W), ww = sizeAt(uu);
+          const ox = qx / 100 * W - Math.cos(h2) * ww * .18 + Math.cos(h2 + Math.PI / 2) * ww * .26 * side;
+          const oy = qy / 100 * H - Math.sin(h2) * ww * .18 + Math.sin(h2 + Math.PI / 2) * ww * .26 * side;
+          if (first) { ctx.moveTo(ox, oy); first = false; } else ctx.lineTo(ox, oy);
+        }
+        const g = ctx.createLinearGradient(x, y, x - Math.cos(hd) * W * .5, y - Math.sin(hd) * W * .5);
+        g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = Math.max(2, w * .012); ctx.lineCap = 'round'; ctx.stroke();
       }
     }
-    requestAnimationFrame(loop);
-  }
-  const start = () => { if (started) return; started = true; collect(); pick(true); root.classList.add('on'); prev = performance.now(); requestAnimationFrame(loop); };
-  if (reduce) { pick(true); x = tx; y = ty; w = tw; root.classList.add('on'); plane.style.width = w + 'px'; plane.style.transform = `translate(${x - w / 2}px, ${y - w * .488}px) rotate(160deg)`; if (shadow) shadow.style.display = 'none'; addEventListener('scroll', () => { pick(true); plane.style.transform = `translate(${tx - w / 2}px, ${ty - w * .488}px) rotate(160deg)`; }, {passive: true}); return; }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 900)); else setTimeout(start, 900);
+    // story steps
+    const idx = p < .36 ? 0 : p < .68 ? 1 : 2;
+    steps.forEach((s, i) => s.classList.toggle('on', i === idx && p > .03 && p < .97));
+    const pr = Math.round(u * 100);
+    bar.style.width = pr + '%'; pct.textContent = pr + '%';
+  };
+  const loop = () => {
+    cur += (target - cur) * (reduce ? 1 : .09);
+    draw();
+    if (Math.abs(target - cur) > .0005) requestAnimationFrame(loop); else { cur = target; draw(); running = false; }
+  };
+  function kick() { target = progress(); if (!running) { running = true; requestAnimationFrame(loop); } }
+  addEventListener('scroll', () => { const r = sec.getBoundingClientRect(); if (r.bottom > -50 && r.top < H + 50) kick(); }, {passive: true});
+  kick();
 })();
 </script>
 </body>
