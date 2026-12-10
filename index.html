@@ -423,9 +423,9 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
 .journey .pin{z-index:3}
 /* ---------- air scene (OpenArt clouds + plane) ---------- */
 .airscene{height:460vh;background:#0B1F4A}
-.as-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#BFD8F2}
+.as-pin{position:sticky;top:0;height:100vh;overflow:hidden;background:#000A24}
 .as-bg{position:absolute;inset:-12%;background:url("assets/clouds.webp") center/cover;will-change:transform}
-.as-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(191,216,242,.9) 0%,rgba(191,216,242,0) 18%,rgba(0,3,63,0) 60%,rgba(0,3,63,.55) 100%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,3,63,.35) 100%)}
+.as-tint{position:absolute;inset:0;background:linear-gradient(180deg,#000A24 0%,rgba(0,10,36,.55) 7%,rgba(0,10,36,0) 22%,rgba(0,3,63,0) 60%,rgba(0,3,63,.55) 100%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,3,63,.35) 100%)}
 .as-fog{position:absolute;left:-20%;top:0;width:140%;height:70%;pointer-events:none;will-change:transform;background:radial-gradient(closest-side at 30% 50%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(closest-side at 70% 40%,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(18px);z-index:4}
 .as-fog.b{opacity:.75;height:60%}
 .as-trail{position:absolute;inset:0;z-index:2}
@@ -519,6 +519,26 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
     </div>
   </div>
   <a class="scroll-hint" href="#about" aria-label="Scroll down"></a>
+</section>
+
+<!-- AIR SCENE: cinematic scroll flight -->
+<section class="airscene" id="airscene">
+  <div class="as-pin">
+    <div class="as-bg"></div>
+    <div class="as-tint"></div>
+    <img class="as-shadow" src="assets/plane.webp" alt="" aria-hidden="true">
+    <canvas class="as-trail" aria-hidden="true"></canvas>
+    <img class="as-plane" src="assets/plane.webp" alt="Port Gate cargo plane flying above the clouds">
+    <div class="as-fog a" aria-hidden="true"></div>
+    <div class="as-fog b" aria-hidden="true"></div>
+    <div class="as-ui">
+      <div class="as-hud"><span>FLIGHT <b>PG-01</b> · DXB → WORLD</span><span class="as-bar"><i></i></span><span class="as-pct">0%</span></div>
+      <div class="as-step s1"><span class="eyebrow">Your logistics partner across borders</span><h2>Connecting Countries. Delivering Trust.</h2><p>From Saudi Arabia to the UAE and across the GCC, we help businesses move cargo between important regional destinations.</p></div>
+      <div class="as-step s2"><span class="eyebrow">Your logistics partner</span><h2>Reliable. Regional. Global.</h2><p>Reliable transportation, regional expertise and global connections — one partner for multiple destinations.</p></div>
+      <div class="as-step s3"><span class="eyebrow">International transportation</span><h2>Markets beyond the Gulf.</h2><p>We support transportation requirements connecting customers with markets beyond the Gulf.</p><a class="btn btn-primary" href="#contact">Get your Quote <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <div class="as-night"></div>
+  </div>
 </section>
 
 <!-- MARQUEES -->
@@ -687,25 +707,6 @@ body section .wrap,body footer .wrap,body .marquee{position:relative;z-index:5!i
   </div>
 </section>
 
-<!-- AIR SCENE: cinematic scroll flight -->
-<section class="airscene" id="airscene">
-  <div class="as-pin">
-    <div class="as-bg"></div>
-    <div class="as-tint"></div>
-    <img class="as-shadow" src="assets/plane.webp" alt="" aria-hidden="true">
-    <canvas class="as-trail" aria-hidden="true"></canvas>
-    <img class="as-plane" src="assets/plane.webp" alt="Port Gate cargo plane flying above the clouds">
-    <div class="as-fog a" aria-hidden="true"></div>
-    <div class="as-fog b" aria-hidden="true"></div>
-    <div class="as-ui">
-      <div class="as-hud"><span>FLIGHT <b>PG-01</b> · DXB → WORLD</span><span class="as-bar"><i></i></span><span class="as-pct">0%</span></div>
-      <div class="as-step s1"><span class="eyebrow">Beyond the road</span><h2>Connecting Countries. Delivering Trust.</h2><p>From Saudi Arabia to the UAE and across the GCC, we help businesses move cargo between important regional destinations.</p></div>
-      <div class="as-step s2"><span class="eyebrow">Your logistics partner</span><h2>Reliable. Regional. Global.</h2><p>Reliable transportation, regional expertise and global connections — one partner for multiple destinations.</p></div>
-      <div class="as-step s3"><span class="eyebrow">International transportation</span><h2>Markets beyond the Gulf.</h2><p>We support transportation requirements connecting customers with markets beyond the Gulf.</p><a class="btn btn-primary" href="#contact">Get your Quote <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    </div>
-    <div class="as-night"></div>
-  </div>
-</section>
 
 <!-- INDUSTRIES (dark) -->
 <section class="industries dark">
